@@ -31,6 +31,7 @@ async function readAuth() {
     if (error instanceof Error && error.message.includes(OUTSIDE_PROXY_MESSAGE)) {
       return undefined
     }
+
     throw error
   }
 }
