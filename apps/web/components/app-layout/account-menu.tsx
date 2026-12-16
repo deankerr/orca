@@ -17,8 +17,34 @@ import {
 
 import { PostHogIdentity, PostHogSignOutForm } from './posthog-identity'
 
+const OUTSIDE_PROXY_MESSAGE = "isn't covered by the AuthKit middleware"
+
+/**
+ * Requests the proxy skips (`/robots.txt`, `/sitemap.xml`, unknown `/api/` and
+ * `/_next/` paths) still render the root layout when they 404, and `withAuth`
+ * throws there because the proxy never set its session header.
+ */
+async function readAuth() {
+  try {
+    return await withAuth()
+  } catch (error) {
+    if (error instanceof Error && error.message.includes(OUTSIDE_PROXY_MESSAGE)) {
+      return undefined
+    }
+
+    throw error
+  }
+}
+
 export async function AccountMenu() {
-  const { user } = await withAuth()
+  const auth = await readAuth()
+
+  // No session to read, so leave the menu and the analytics identity as they are.
+  if (auth === undefined) {
+    return null
+  }
+
+  const { user } = auth
 
   if (user === null) {
     return <PostHogIdentity user={null} />
