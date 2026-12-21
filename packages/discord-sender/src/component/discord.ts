@@ -1,6 +1,10 @@
+import './atomics'
 import { REST, RESTEvents, RequestMethod } from '@discordjs/rest'
 import type { RESTOptions } from '@discordjs/rest'
 import { z } from 'zod'
+
+// Other modules reach the SDK through here, so the shim always loads first.
+export { DiscordAPIError } from '@discordjs/rest'
 
 const zSnowflake = z.string().regex(/^\d{17,20}$/u)
 

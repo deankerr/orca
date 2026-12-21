@@ -1,11 +1,16 @@
-import { DiscordAPIError } from '@discordjs/rest'
 import { v } from 'convex/values'
 import { groupBy } from 'remeda'
 
 import { internal } from './_generated/api'
 import type { Doc, Id } from './_generated/dataModel'
 import { internalAction, internalMutation, internalQuery } from './_generated/server'
-import { createDiscord, ExpiredError, invalidatesWebhook, parseWebhookUrl } from './discord'
+import {
+  createDiscord,
+  DiscordAPIError,
+  ExpiredError,
+  invalidatesWebhook,
+  parseWebhookUrl,
+} from './discord'
 import { pool } from './pool'
 import { vResult } from './schema'
 import { finishJob, invalidateWebhook } from './state'

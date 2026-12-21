@@ -28,6 +28,8 @@ export default defineConfig({
           environment: 'edge-runtime',
           include: ['src/**/*.test.ts'],
           name: 'discord-sender',
+          // Inline the SDK so vi.resetModules reloads it; see runtime.test.ts.
+          server: { deps: { inline: ['@discordjs/rest', '@vladfrangu/async_event_emitter'] } },
         },
       },
       {
