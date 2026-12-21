@@ -107,6 +107,8 @@ management remain caller policy.
 
 - An accepted Discord send whose response/checkpoint is lost can be repeated. Retrying uncertain outcomes is the chosen policy.
 - SDK waits occupy the current drain and delay newly submitted jobs. Expiry prevents late transmission, but finalization can occur after the deadline.
+- The SDK runs in the default runtime, which can omit `Atomics` (since 2026-12-21); `atomics.ts` must load first.
+- Components cannot use Node actions. Only `discord.ts` imports `@discordjs/rest`, after its `./atomics` import.
 - Rate-limit memory lasts for one action. Restarts can encounter the same limit again; coordination excludes other deployments/applications sharing an outbound IP.
 - Jobs and the open-work snapshot must fit Convex document/transaction limits. Payloads are stored per destination job; discovery is intentionally sized for low volume.
 - Delivery accepts JSON payloads. Multipart uploads, scheduled sending, source-time ordering, completion callbacks, Discord fetch operations, retention and a DLQ are outside the current scope. Full records are retained.
