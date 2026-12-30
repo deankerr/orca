@@ -32,10 +32,10 @@ import type * as ingestion_catalog_currentStats from "../ingestion/catalog/curre
 import type * as ingestion_catalog_events from "../ingestion/catalog/events.js";
 import type * as ingestion_catalog_observations from "../ingestion/catalog/observations.js";
 import type * as ingestion_catalog_pricingHistory from "../ingestion/catalog/pricingHistory.js";
+import type * as ingestion_catalog_purgeStatsHistory from "../ingestion/catalog/purgeStatsHistory.js";
 import type * as ingestion_catalog_refreshListedEndpoints from "../ingestion/catalog/refreshListedEndpoints.js";
 import type * as ingestion_catalog_refreshModels from "../ingestion/catalog/refreshModels.js";
 import type * as ingestion_catalog_refreshUnlistedEndpoints from "../ingestion/catalog/refreshUnlistedEndpoints.js";
-import type * as ingestion_catalog_statsHistory from "../ingestion/catalog/statsHistory.js";
 import type * as ingestion_decide from "../ingestion/decide.js";
 import type * as ingestion_execute from "../ingestion/execute.js";
 import type * as ingestion_ingestor from "../ingestion/ingestor.js";
@@ -51,7 +51,6 @@ import type * as ingestion_operators_events from "../ingestion/operators/events.
 import type * as ingestion_operators_observations from "../ingestion/operators/observations.js";
 import type * as ingestion_operators_pricingHistory from "../ingestion/operators/pricingHistory.js";
 import type * as ingestion_operators_source from "../ingestion/operators/source.js";
-import type * as ingestion_operators_statsHistory from "../ingestion/operators/statsHistory.js";
 import type * as ingestion_operators_testing from "../ingestion/operators/testing.js";
 import type * as ingestion_pool from "../ingestion/pool.js";
 import type * as ingestion_queue from "../ingestion/queue.js";
@@ -114,8 +113,6 @@ import type * as products_shared_alerts_read from "../products/shared/alerts/rea
 import type * as products_shared_alerts_select from "../products/shared/alerts/select.js";
 import type * as products_shared_clock from "../products/shared/clock.js";
 import type * as products_shared_endpoint from "../products/shared/endpoint.js";
-import type * as products_shared_pagination from "../products/shared/pagination.js";
-import type * as products_stats_history_query from "../products/stats_history/query.js";
 import type * as products_v5_catalog from "../products/v5/catalog.js";
 import type * as products_v5_endpoints from "../products/v5/endpoints.js";
 import type * as products_v5_models from "../products/v5/models.js";
@@ -165,10 +162,10 @@ declare const fullApi: ApiFromModules<{
   "ingestion/catalog/events": typeof ingestion_catalog_events;
   "ingestion/catalog/observations": typeof ingestion_catalog_observations;
   "ingestion/catalog/pricingHistory": typeof ingestion_catalog_pricingHistory;
+  "ingestion/catalog/purgeStatsHistory": typeof ingestion_catalog_purgeStatsHistory;
   "ingestion/catalog/refreshListedEndpoints": typeof ingestion_catalog_refreshListedEndpoints;
   "ingestion/catalog/refreshModels": typeof ingestion_catalog_refreshModels;
   "ingestion/catalog/refreshUnlistedEndpoints": typeof ingestion_catalog_refreshUnlistedEndpoints;
-  "ingestion/catalog/statsHistory": typeof ingestion_catalog_statsHistory;
   "ingestion/decide": typeof ingestion_decide;
   "ingestion/execute": typeof ingestion_execute;
   "ingestion/ingestor": typeof ingestion_ingestor;
@@ -184,7 +181,6 @@ declare const fullApi: ApiFromModules<{
   "ingestion/operators/observations": typeof ingestion_operators_observations;
   "ingestion/operators/pricingHistory": typeof ingestion_operators_pricingHistory;
   "ingestion/operators/source": typeof ingestion_operators_source;
-  "ingestion/operators/statsHistory": typeof ingestion_operators_statsHistory;
   "ingestion/operators/testing": typeof ingestion_operators_testing;
   "ingestion/pool": typeof ingestion_pool;
   "ingestion/queue": typeof ingestion_queue;
@@ -247,8 +243,6 @@ declare const fullApi: ApiFromModules<{
   "products/shared/alerts/select": typeof products_shared_alerts_select;
   "products/shared/clock": typeof products_shared_clock;
   "products/shared/endpoint": typeof products_shared_endpoint;
-  "products/shared/pagination": typeof products_shared_pagination;
-  "products/stats_history/query": typeof products_stats_history_query;
   "products/v5/catalog": typeof products_v5_catalog;
   "products/v5/endpoints": typeof products_v5_endpoints;
   "products/v5/models": typeof products_v5_models;

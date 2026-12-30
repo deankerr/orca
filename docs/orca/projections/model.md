@@ -31,10 +31,10 @@ Inequalities compare scan times.
 
 A record owns the history output dated at its scan. The scan rule makes that ownership unambiguous.
 
-| Record        | Owned contribution                                                           |
-| ------------- | ---------------------------------------------------------------------------- |
-| Pair A → B    | B's readings, the comparison A → B, and current candidates within its scope. |
-| Baseline at L | L's readings, complete history state, and complete current candidates at L.  |
+| Record        | Owned contribution                                            |
+| ------------- | ------------------------------------------------------------- |
+| Pair A → B    | The comparison A → B and current candidates within its scope. |
+| Baseline at L | Complete history state and complete current candidates at L.  |
 
 Current views accept a **scope** with a record's inputs. A reduced scope omits candidates that
 retained output already makes redundant; each current table defines its scopes and when they suffice.
@@ -74,19 +74,17 @@ Times outside the window establish none of them.
 | Current entities | Latest selected facts for every identity seen, including unlisted identities. | A complete population and transitions. |
 | Observations     | Presence, parent endpoint counts, and endpoint relationships over time.       | Baseline state and pair comparisons.   |
 | Pricing history  | Complete quotes during endpoint listing periods.                              | Baseline quotes and pair comparisons.  |
-| Stats history    | Readings supplied at individual times and tiers.                              | Each introduced scan.                  |
 | Current stats    | One complete default-tier snapshot.                                           | One supplied scan per snapshot.        |
 | Events           | Selected differences between two scans.                                       | Each individual pair.                  |
 
 Current models, providers, and endpoints each select their own fields.
 All projections derive from source scans; none depends on replaying Events.
 
-### State, readings, and transitions
+### State and transitions
 
 | Kind       | Example                         | What equal consecutive values mean         |
 | ---------- | ------------------------------- | ------------------------------------------ |
 | State      | A quote or endpoint membership. | One stored value can represent both scans. |
-| Reading    | A supplied latency sample.      | Two separate readings still exist.         |
 | Transition | A price UPDATE Event.           | No change to record.                       |
 
 Sparse storage omits repeated state. Readers reconstruct the timeline from retained values.
@@ -104,20 +102,20 @@ Sparse storage omits repeated state. Readers reconstruct the timeline from retai
 
 Each operation receives its record's source scans, any assigned scope, and any replacement evidence it needs.
 
-| Operation | Responsibility                                                                 |
-| --------- | ------------------------------------------------------------------------------ |
-| Derive    | Produce content from source inputs and fixed projection rules.                 |
-| Extend    | Add a pair; derive its comparison, its scan's readings, and scoped candidates. |
-| Baseline  | Add a baseline; derive its scan's complete state and readings.                 |
-| Commit    | Retain the derived contribution once; merge current candidates where needed.   |
-| Read      | Interpret the projection rows currently retained.                              |
-| Withdraw  | Remove a record and its output.                                                |
+| Operation | Responsibility                                                               |
+| --------- | ---------------------------------------------------------------------------- |
+| Derive    | Produce content from source inputs and fixed projection rules.               |
+| Extend    | Add a pair; derive its comparison and scoped candidates.                     |
+| Baseline  | Add a baseline; derive its scan's complete state.                            |
+| Commit    | Retain the derived contribution once; merge current candidates where needed. |
+| Read      | Interpret the projection rows currently retained.                            |
+| Withdraw  | Remove a record and its output.                                              |
 
 ```mermaid
 flowchart TD
     Input[Record source inputs] --> Kind{Record kind?}
-    Kind -- Pair A → B --> Pair[Compare A to B<br/>Derive B's readings<br/>Derive scoped current candidates]
-    Kind -- Baseline at L --> Base[Derive L's complete state<br/>and L's readings]
+    Kind -- Pair A → B --> Pair[Compare A to B<br/>Derive scoped current candidates]
+    Kind -- Baseline at L --> Base[Derive L's complete state]
     Pair --> Commit[Commit projection contributions]
     Base --> Commit
 ```
@@ -203,7 +201,7 @@ between captures. It needs neither a from time on every row nor a repeated row a
 | Record scan     | Which record owns this row?   | `q(B)` from A → B is dated and owned by B. |
 | Current version | Which current candidate wins? | A candidate from A → B uses `t_B`.         |
 
-History rows, readings, and Events are dated at their owner's scan. Current rows carry a version that
+History rows and Events are dated at their owner's scan. Current rows carry a version that
 also names the owning record, but restoration can install an older version.
 
 ### Withdrawal
@@ -211,10 +209,10 @@ also names the owning record, but restoration can install an older version.
 Withdrawal selects any record. Each table receives the source inputs and any
 replacement evidence it needs.
 
-| Record        | Owned output                                                                  |
-| ------------- | ----------------------------------------------------------------------------- |
-| Pair A → B    | Rows, readings, and Events dated B; current candidates versioned B.           |
-| Baseline at L | Its complete history state and readings at L; current candidates versioned L. |
+| Record        | Owned output                                                     |
+| ------------- | ---------------------------------------------------------------- |
+| Pair A → B    | Rows and Events dated B; current candidates versioned B.         |
+| Baseline at L | Its complete history state at L; current candidates versioned L. |
 
 ```mermaid
 flowchart TD

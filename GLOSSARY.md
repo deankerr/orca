@@ -96,7 +96,7 @@ The transform from collected scan data to entity observations within ORCA's scop
 Facts omitted here are unavailable to subsequent transforms of those observations, but remain recoverable from retained source scans.
 
 **Projection**:
-A derived representation of scan data under a particular set of rules, such as current entity facts, listing transitions, price quotes, stats readings, or entity events.
+A derived representation of scan data under a particular set of rules, such as current entity facts, listing transitions, price quotes, current stats, or entity events.
 Projections can share source observations without depending on one another's output.
 
 **Scan-pair projection**:
@@ -139,11 +139,11 @@ _Avoid_: Catalog (when referring only to current entity facts)
 
 **Current stats**:
 A view of endpoint readings at its latest processed scan time.
-Earlier observations can extend Stats history without replacing this view with older readings.
+Earlier observations never replace this view with older readings.
 
 **History**:
 A cumulative series of projected observations or transitions ordered by source scan time, independently of the order in which they were retained.
-Its interpretation depends on what its entries represent: continuing state, individual readings, or observed changes.
+Its interpretation depends on what its entries represent: continuing state or observed changes.
 
 **Listing history**:
 Entity presence and endpoint relationship state over retained observation time.
@@ -152,10 +152,6 @@ State continues between observed transitions within the supported history.
 **Pricing history**:
 Complete endpoint price quotes over retained observation time.
 Quote continuity is interpreted together with historical endpoint availability and relationships.
-
-**Stats history**:
-Endpoint metric readings at their source scan times, including repeated values.
-An absent reading supplies neither a carried-forward value nor a zero.
 
 ### Processing and product readiness
 

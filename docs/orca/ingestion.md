@@ -77,12 +77,12 @@ Committed process output is visible before its record completes. Products read r
 tolerate in-progress coverage. The product clock is the latest complete record's scan; earlier scans
 may still be in progress during backfill.
 
-| Product                      | Visibility                                                                 |
-| ---------------------------- | -------------------------------------------------------------------------- |
-| Grid and entity overviews    | Read committed current facts directly.                                     |
-| Current stats                | Expose their own scan time.                                                |
-| Monitor, Feed, stats history | Cap reads at the clock.                                                    |
-| Pricing History              | Load histories independently; apply the clock during chart interpretation. |
+| Product                   | Visibility                                                                 |
+| ------------------------- | -------------------------------------------------------------------------- |
+| Grid and entity overviews | Read committed current facts directly.                                     |
+| Current stats             | Expose their own scan time.                                                |
+| Monitor, Feed             | Cap reads at the clock.                                                    |
+| Pricing History           | Load histories independently; apply the clock during chart interpretation. |
 
 Lifecycle alerts need a pair at their scan; a scan introduced only by a baseline has no comparison.
 Completing an alerting record schedules automatic Discord delivery; delivery reads complete records only.
