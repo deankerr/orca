@@ -10,7 +10,7 @@ import type { QueryCtx } from '#generated/server'
 import { EVENTS_TABLE } from '../../../catalog/tables/events'
 import { OBSERVATIONS_TABLE } from '../../../catalog/tables/observations'
 import schema from '../../../schema'
-import { cappedCutoff } from '../pagination'
+import { clock } from '../clock'
 
 export type EventScope =
   | { kind: 'all' }
@@ -73,7 +73,7 @@ export async function readPage(
     options.endCursor = parseCursor(endCursor)
   }
 
-  const cutoff = await cappedCutoff(ctx)
+  const cutoff = await clock(ctx)
 
   if (cutoff === null) {
     return { continueCursor: '', isDone: true, page: [] }

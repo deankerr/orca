@@ -27,7 +27,6 @@ regenerated observations can differ, so the study establishes capacity for its r
 - Collect complete histories without a silent row cap.
 - Reassess pagination as model membership, history size, or payload size approaches transaction or per-array limits.
 - Reassess measured read/return budgets against current platform limits; the dated study is not a growth bound.
-- Stats has a different retention scale and needs its own capacity evidence.
 
 ## Quote continuity
 

@@ -11,7 +11,6 @@ import {
 import { EVENTS_TABLE } from '../catalog/tables/events'
 import { OBSERVATIONS_TABLE } from '../catalog/tables/observations'
 import { ENDPOINT_PRICES_TABLE } from '../catalog/tables/pricing'
-import { ENDPOINT_STATS_TABLE } from '../catalog/tables/stats'
 import type { Harness } from '../harness.testing'
 import { canonicalJson } from '../products/discord/render'
 import { currentTables, expectedCurrent } from './operators/current.testing'
@@ -19,7 +18,6 @@ import * as currentStats from './operators/currentStats'
 import * as events from './operators/events'
 import * as observations from './operators/observations'
 import * as pricingHistory from './operators/pricingHistory'
-import * as statsHistory from './operators/statsHistory'
 
 const strip = <T extends { _id: unknown; _creationTime: unknown }>(doc: T) =>
   R.omit(doc, ['_id', '_creationTime'])
@@ -44,7 +42,6 @@ export async function projections(t: Harness) {
       observations: sorted(await read(OBSERVATIONS_TABLE)),
       prices: sorted(await read(ENDPOINT_PRICES_TABLE)),
       providers: await read(CURRENT_PROVIDERS_TABLE),
-      stats: sorted(await read(ENDPOINT_STATS_TABLE)),
     }
   })
 }
@@ -70,7 +67,6 @@ export function referenceProjection(window: Scan[]) {
     observations: sorted(sources.flatMap(observations.derive)),
     prices: sorted(sources.flatMap(pricingHistory.derive)),
     providers: current('providers'),
-    stats: sorted(sources.flatMap(statsHistory.derive)),
   }
 }
 

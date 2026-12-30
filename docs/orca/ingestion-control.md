@@ -136,7 +136,7 @@ omit an unchanged entity whose earlier change is unfinished, so it cannot stand 
 Current stats receive a full-snapshot assignment for the latest registered record at queue selection.
 A skipped older snapshot is covered by that retained newer obligation, including when its eventual
 snapshot is empty. Pending or failed newer work is still owed; skipping older work does not make the
-new snapshot available. Skipping current stats never skips the source's stats-history readings.
+new snapshot available.
 A source listing alone cannot own work that has not been registered.
 
 ## Withdrawal coordination

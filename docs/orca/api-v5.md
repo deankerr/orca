@@ -138,7 +138,7 @@ properties reading them are inactive:
 
 Proposals that follow from upstream observations; they are not accepted policy.
 
-- Stats history's percentile ladder, windows, and request counts beside p50 values.
+- The percentile ladder, windows, and request counts in source stats, beside p50 values.
 - Conditional pricing: context-length thresholds and UTC schedules from `overrides`.
 - Endpoint `provider_model_id`, once its meaning is checked.
 
@@ -149,7 +149,7 @@ A positive cache meter is evidence of a published charge, not proof of cache beh
 caching must remain representable.
 
 Performance values need the reading's scan time, per-metric window and request count, tier, and metric
-identity. Retained Stats history has broader samples than Current stats, which reduces them to default-tier
+identity. Source scans have broader samples than Current stats, which reduces them to default-tier
 medians. Missing stats do not establish downtime.
 
 The public API can supply native-tool mappings and implicit-cache assertions. Collect it alongside
@@ -234,13 +234,12 @@ Ordered lists therefore translate as member changes and cannot report a new orde
 
 Context fields such as endpoint provider names, stats, and listing counts are not yet declared.
 
-Pricing and stats histories are time series rather than events, but answer the same "over time" question:
+Pricing history is a time series rather than events, but answers the same "over time" question:
 
 | Web view | Resource scope                                                      |
 | -------- | ------------------------------------------------------------------- |
 | Monitor  | Events by entity, model, or provider scope with cursor continuation |
 | Pricing  | A model's pricing history                                           |
-| Stats    | An endpoint's stats history                                         |
 
 ## Serving
 
@@ -278,4 +277,4 @@ Pricing and stats histories are time series rather than events, but answer the s
 - How should observation-only lifecycle alerts and prior-knowledge classification appear?
 - Does a Contract entity in a lifecycle event describe the scan's facts, which can predate current curation?
 - How should multi-source fields resolve when an Event supplies no complete sides for them?
-- Which histories need pagination, given pricing history's complete per-model reads and stats history's larger scale?
+- Which histories need pagination, given pricing history's complete per-model reads?

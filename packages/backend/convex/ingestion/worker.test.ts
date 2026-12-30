@@ -221,7 +221,7 @@ test('a failed request waits for an explicit retry, then completes without dupli
   expect(await facts(t)).toEqual(expected(0, 8))
 
   const receipts = await t.run(async (ctx) => await ctx.db.query(PROCESS_COMMITS_TABLE).collect())
-  expect(receipts).toHaveLength(9 * 8)
+  expect(receipts).toHaveLength(9 * 7)
 })
 
 test('a target edit waits for kickoff, and the cron kicks off only when enabled', async () => {

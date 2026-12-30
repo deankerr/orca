@@ -5,7 +5,6 @@ import * as currentStats from './catalog/currentStats'
 import * as events from './catalog/events'
 import * as observations from './catalog/observations'
 import * as pricingHistory from './catalog/pricingHistory'
-import * as statsHistory from './catalog/statsHistory'
 import type { Ingestor } from './ingestor'
 
 export const ingestors: readonly Ingestor[] = [
@@ -15,6 +14,5 @@ export const ingestors: readonly Ingestor[] = [
   currentStats.ingest,
   observations.ingest,
   pricingHistory.ingest,
-  statsHistory.ingest,
   events.ingest,
 ]

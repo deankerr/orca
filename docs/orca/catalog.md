@@ -1,8 +1,8 @@
 # Catalog policy
 
-Catalog retains current entity knowledge, sparse observations, complete price quotes, stats readings,
-and Events. Each projection selects its own facts from extracted scans. Current-view metadata omission
-lists do not constrain Events or source captures; alert eligibility does not constrain retention.
+Catalog retains current entity knowledge, sparse observations, complete price quotes, the latest stats
+snapshot, and Events. Each projection selects its own facts from extracted scans. Current-view metadata
+omission lists do not constrain Events or source captures; alert eligibility does not constrain retention.
 
 ## Current facts
 
